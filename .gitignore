@@ -13,7 +13,7 @@ dist/
 .vscode/
 
 # Data and generated outputs (see the root README: data/raw, data/processed)
-data/
+/data/
 *.log
 statement_pipeline/evidence_pipeline/logs/
 baselines/logs/

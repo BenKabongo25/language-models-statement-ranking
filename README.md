@@ -54,6 +54,7 @@ Sources: [Amazon Reviews 2014](https://jmcauley.ucsd.edu/data/amazon/links.html)
 *Toys and Games* reviews + metadata) and the [Yelp dataset](https://www.yelp.com/dataset/challenge); the expected
 file names are listed in `statement_pipeline/configs/datasets.yaml`. The baselines and LMStaR only need the
 benchmark files (`data/processed/<Dataset>/statement_ranking/final/`): with them, start directly at step 5 below.
+These files are provided in [`benchmark/`](benchmark/README.md) for Beauty and Toys.
 
 ## Reproducing the paper
 
