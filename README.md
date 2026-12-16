@@ -16,13 +16,15 @@ statement-ranking datasets from raw reviews, and the baselines of the paper.
 │   ├── clustering_pipeline/ #   3. paraphrase clustering of the statements (embedding + reranker)
 │   └── statement_ranking/   #   4. filtering, k-core, temporal split, benchmark export
 ├── baselines/               # popularity, collaborative, factorization, BPER family, ExpGCN, CLER
-└── LMStaR/                  # the LMStaR dual encoder: training, evaluation, transfer, zero-shot
+├── LMStaR/                  # the LMStaR dual encoder: training, evaluation, transfer, zero-shot
+└── benchmark/               # released benchmark archives (Beauty, Toys), to extract into data/processed/
 ```
 
 Each folder has its own README with every command:
 [`statement_pipeline`](statement_pipeline/README.md) ·
 [`baselines`](baselines/README.md) ·
-[`LMStaR`](LMStaR/README.md).
+[`LMStaR`](LMStaR/README.md) ·
+[`benchmark`](benchmark/README.md).
 
 ## Data flow
 
@@ -51,10 +53,24 @@ at the repository root (ignored by git). To use existing storage, link it:
 | Unique statements | 59,803 | 63,333 | 81,516 |
 
 Sources: [Amazon Reviews 2014](https://jmcauley.ucsd.edu/data/amazon/links.html) (5-core *Beauty* and
-*Toys and Games* reviews + metadata) and the [Yelp dataset](https://www.yelp.com/dataset/challenge); the expected
+*Toys and Games* reviews + metadata) and the [Yelp dataset](https://www.yelp.com/dataset); the expected
 file names are listed in `statement_pipeline/configs/datasets.yaml`. The baselines and LMStaR only need the
 benchmark files (`data/processed/<Dataset>/statement_ranking/final/`): with them, start directly at step 5 below.
-These files are provided in [`benchmark/`](benchmark/README.md) for Beauty and Toys.
+
+| dataset | benchmark files |
+|---|---|
+| Beauty, Toys | provided in [`benchmark/`](benchmark/README.md) as `<Dataset>.tar.gz` |
+| Yelp | not redistributable: download the Yelp dataset and build it with `statement_pipeline/` ([instructions](benchmark/README.md#3-yelp)) |
+
+To install the provided archives, from the repository root:
+
+```bash
+mkdir -p data/processed
+for f in benchmark/*.tar.gz; do tar xzf "$f" -C data/processed; done
+ls data/processed/*/statement_ranking/final    # five files per dataset
+```
+
+[`benchmark/README.md`](benchmark/README.md) describes the files and how to package a rebuilt dataset into an archive.
 
 ## Reproducing the paper
 
@@ -70,6 +86,8 @@ These files are provided in [`benchmark/`](benchmark/README.md) for Beauty and T
 Minimal path from the released benchmark, from the repository root:
 
 ```bash
+mkdir -p data/processed && for f in benchmark/*.tar.gz; do tar xzf "$f" -C data/processed; done
+
 pip install -r baselines/requirements.txt
 python -m baselines.run --dataset Beauty --model cler --seed 40
 
