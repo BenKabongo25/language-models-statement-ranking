@@ -17,7 +17,7 @@ statement-ranking datasets from raw reviews, and the baselines of the paper.
 │   └── statement_ranking/   #   4. filtering, k-core, temporal split, benchmark export
 ├── baselines/               # popularity, collaborative, factorization, BPER family, ExpGCN, CLER
 ├── LMStaR/                  # the LMStaR dual encoder: training, evaluation, transfer, zero-shot
-└── benchmark/               # released benchmark archives (Beauty, Toys), to extract into data/processed/
+└── benchmark/               # released benchmark archives (Beauty, Toys, Yelp), to extract into data/processed/
 ```
 
 Each folder has its own README with every command:
@@ -59,8 +59,10 @@ benchmark files (`data/processed/<Dataset>/statement_ranking/final/`): with them
 
 | dataset | benchmark files |
 |---|---|
-| Beauty, Toys | provided in [`benchmark/`](benchmark/README.md) as `<Dataset>.tar.gz` |
-| Yelp | not redistributable: download the Yelp dataset and build it with `statement_pipeline/` ([instructions](benchmark/README.md#3-yelp)) |
+| Beauty, Toys, Yelp | provided in [`benchmark/`](benchmark/README.md) as `<Dataset>.tar.gz` |
+
+The Yelp archive is derived from the Yelp Open Dataset and remains subject to the
+[Yelp dataset terms](https://www.yelp.com/dataset) (academic, non-commercial use).
 
 To install the provided archives, from the repository root:
 

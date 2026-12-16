@@ -8,7 +8,11 @@ can skip the statement pipeline entirely and start at step 5 of the [root README
 |---|---|---:|---:|---:|---:|---|
 | Beauty | `Beauty.tar.gz` (7.5 MB) | 10,819 | 6,289 | 97,484 (86,677 / 10,807) | 59,803 | [Amazon Reviews 2014](https://jmcauley.ucsd.edu/data/amazon/links.html), 5-core *Beauty* |
 | Toys | `Toys.tar.gz` (6.1 MB) | 8,556 | 5,662 | 74,775 (66,264 / 8,511) | 63,333 | [Amazon Reviews 2014](https://jmcauley.ucsd.edu/data/amazon/links.html), 5-core *Toys and Games* |
-| Yelp | not distributed, [build it](#3-yelp) | 5,209 | 3,787 | 83,298 | 81,516 | [Yelp dataset](https://www.yelp.com/dataset) |
+| Yelp | `Yelp.tar.gz` (9.6 MB) | 5,209 | 3,787 | 83,298 (78,089 / 5,209) | 81,516 | [Yelp dataset](https://www.yelp.com/dataset), 2013 files |
+
+**Yelp licence.** `Yelp.tar.gz` is derived from the Yelp Open Dataset and remains subject to the
+[Yelp dataset terms](https://www.yelp.com/dataset) (academic, non-commercial use). Read and accept them before using
+this archive.
 
 ## 1. Install the archives
 
@@ -28,7 +32,7 @@ data/processed/
 ├── Beauty/statement_ranking/final/{interactions.csv, interactions_match.csv, items.csv,
 │                                   id2statement_match.json, item_candidates_match.csv}
 ├── Toys/statement_ranking/final/   (same five files)
-└── Yelp/statement_ranking/final/   (same five files, once built, see below)
+└── Yelp/statement_ranking/final/   (same five files)
 ```
 
 If `data/processed` already points to other storage (`ln -s /path/to/processed data/processed`, see the root
@@ -55,9 +59,9 @@ done
 | `id2statement_match.json` | statement id -> statement text |
 | `item_candidates_match.csv` | `item_id, statement_ids`: the candidate statements ranked for each item (`:`-separated) |
 
-## 3. Yelp
+## 3. Rebuild Yelp from the raw data (optional)
 
-The Yelp dataset licence does not allow redistributing derived data, so Yelp is not in this folder. To build it:
+`Yelp.tar.gz` is enough to run the models. To rebuild the benchmark from the original reviews instead:
 
 1. Download the [Yelp dataset](https://www.yelp.com/dataset) after accepting its terms.
 2. Put the reviews, business and user files in `data/raw/Yelp2013/` under the names listed in
@@ -83,8 +87,7 @@ statistics above are those of the 2013 files.
 
 The last stage writes `data/processed/Yelp/statement_ranking/final/`, which contains the five files above plus other
 outputs that the models do not read. The baselines then run with `--dataset Yelp` and LMStaR with
-`--config configs/datasets/yelp.yaml`. If you already have a `Yelp.tar.gz` built that
-way (for instance to move it between your own machines), extract it like the other archives.
+`--config configs/datasets/yelp.yaml`.
 
 ## 4. Create or update an archive
 
@@ -106,5 +109,6 @@ tar tzf benchmark/$d.tar.gz     # must list exactly these five files
 - `COPYFILE_DISABLE=1` stops macOS from adding `._*` files and extended attributes, which otherwise print
   `Ignoring unknown extended header keyword` warnings when extracting on Linux. On macOS you can also add
   `--no-mac-metadata`.
-- Keep each archive under GitHub's 100 MB file limit (the current ones are below 10 MB). Do not commit `Yelp.tar.gz`
-  to this public repository.
+- Keep each archive under GitHub's 100 MB file limit (the current ones are below 10 MB).
+- The provided archives keep only the columns listed in section 2 and the item metadata used in the prompts. A rebuilt
+  dataset has extra columns and metadata fields, which the models ignore.
